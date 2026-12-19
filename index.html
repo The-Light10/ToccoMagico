@@ -1,388 +1,139 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="it">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tocco Magico Coiffure — Coiffure a Bellinzona</title>
-  <meta name="description" content="Tocco Magico Coiffure a Bellinzona: taglio, colore, trattamenti e acconciature per matrimonio ed eventi.">
-  <link rel="icon" type="image/png" sizes="32x32" href="IMG/favicon-32.png">
-  <link rel="icon" type="image/png" href="IMG/favicon.png">
-  <link rel="apple-touch-icon" href="IMG/favicon.png">
-  <link rel="stylesheet" href="assets/css/style.css">
-  <style>
-    .lang-selector { display:flex; gap:4px; align-items:center; }
-    .lang-btn { background:none; border:1px solid rgba(255,255,255,0.1); color:var(--beige-dark); padding:4px 10px; border-radius:50px; cursor:pointer; font-size:0.72rem; transition:0.3s; letter-spacing:0.5px; }
-    .lang-btn:hover { border-color:var(--primary); color:var(--primary); }
-    .lang-btn.active { border-color:var(--primary); color:var(--primary); background:rgba(162,144,98,0.1); }
-    .nav-links .lang-selector { margin-left:12px; }
-    @media(max-width:768px) {
-      .nav-links .lang-selector { margin-left:0; margin-top:12px; justify-content:flex-start; }
-    }
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4eee5">
+  <meta name="description" content="Tocco Magico Coiffure, salone a Bellinzona. Taglio, colore, trattamenti e acconciature su misura.">
+  <title>Tocco Magico Coiffure — Bellinzona</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon-32.png">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script defer src="assets/js/site.js"></script>
 </head>
 <body>
-
-  <!-- HEADER -->
-  <header class="header" id="header">
-    <div class="container">
-      <nav class="nav">
-        <ul class="nav-links">
-          <li><a href="#about" data-i18n="nav_about">Chi siamo</a></li>
-          <li><a href="#services" data-i18n="nav_services">Servizi</a></li>
-          <li><a href="#gallery" data-i18n="nav_gallery">Galleria</a></li>
-          <li><a href="#contact" data-i18n="nav_contact">Contatti</a></li>
-        </ul>
-        <button class="menu-toggle" aria-label="Menu">
-          <span></span><span></span><span></span>
-        </button>
+  <a class="skip-link" href="#main" data-i18n="a11y_skip">Vai al contenuto</a>
+  <div class="reading-line" aria-hidden="true"><span></span></div>
+  <header class="header">
+    <div class="wrap header__inner">
+      <a class="wordmark" href="index.html" aria-label="Tocco Magico Coiffure, home"><img class="wordmark__logo" src="assets/images/logo-gold.png" alt="" width="409" height="610"><span class="wordmark__name">Tocco <i>Magico</i><small>COIFFURE · BELLINZONA</small></span></a>
+      <nav class="nav" id="site-nav" data-i18n-attr="aria-label:nav_label" aria-label="Navigazione principale">
+        <a href="#salone" data-i18n="nav_about">Il salone</a>
+        <a href="#servizi" data-i18n="nav_services">Servizi</a>
+        <a href="lavori.html" data-i18n="nav_gallery">Lavori</a>
+        <a href="prezzi.html" data-i18n="footer_price">Prezzi</a>
+        <a href="#contatti" data-i18n="nav_contact">Contatti</a>
       </nav>
+      <div class="header__actions">
+        <div class="language" role="group" data-i18n-attr="aria-label:language_group" aria-label="Lingua del sito">
+          <button type="button" data-lang="it" aria-label="Italiano">IT</button><button type="button" data-lang="de" aria-label="Deutsch">DE</button><button type="button" data-lang="fr" aria-label="Français">FR</button><button type="button" data-lang="en" aria-label="English">EN</button>
+        </div>
+        <a class="button button--small button--dark header__book" href="tel:+41918251918"><span class="button__copy"><span data-i18n="hero_call">Chiama</span><span class="button__phone">+41 91 825 19 18</span></span></a>
+        <button class="menu-toggle" type="button" data-i18n-attr="aria-label:menu_open" aria-label="Apri il menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span></button>
+      </div>
     </div>
   </header>
 
-  <!-- HERO -->
-  <section class="hero" id="hero">
-    <div class="container">
-      <div class="hero-content">
-        <div class="hero-layout">
-          <img src="IMG/logo-gold.png" alt="Tocco Magico Coiffure" class="hero-logo">
-          <div class="hero-text">
-            <div class="hero-badge" data-i18n="hero_badge">Coiffure a Bellinzona</div>
-            <h1><span data-i18n="hero_title_1">Il tuo stile,</span><br><span data-i18n="hero_title_2">il nostro </span><span data-i18n="hero_title_3" style="color:var(--primary);">tocco magico</span></h1>
-            <p data-i18n="hero_desc">Da anni trasformiamo capelli in opere d'arte. Taglio, colore, trattamenti e molto più in un'atmosfera accogliente e professionale.</p>
-            <div class="hero-actions">
-              <a href="tel:+41918251918" class="btn btn-primary">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-                +41 91 825 19 18
-              </a>
-              <a href="tel:+41918251904" class="btn btn-outline">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-                +41 91 825 19 04
-              </a>
+  <main id="main">
+    <section class="hero">
+      <div class="wrap hero__grid">
+        <div class="hero__copy reveal">
+          <p class="eyebrow"><span class="eyebrow__line"></span><span data-i18n="hero_badge">Un salone, il tuo momento</span></p>
+          <h1><span data-i18n="site_hero_line_1">Il tuo stile.</span><br><em data-i18n="site_hero_line_2">Il tuo tocco.</em></h1>
+          <p class="hero__lede" data-i18n="hero_desc">Taglio, colore e cura dei capelli, con attenzione a ciò che ti fa sentire te.</p>
+          <div class="hero__actions">
+            <a class="button button--dark" href="tel:+41918251918"><span class="button__copy"><span data-i18n="hero_call">Chiama il salone</span><span class="button__phone">+41 91 825 19 18</span></span><span aria-hidden="true">↗</span></a>
+            <a class="text-link" href="#salone"><span data-i18n="hero_cta">Entra e scopri</span><span aria-hidden="true">↓</span></a>
+          </div>
+          <div class="hero__note"><span class="open-dot" id="open-dot"></span><span id="open-label" data-i18n="about_loading">Orari del salone</span><span class="hero__note-divider"></span>Via Camminata 6, Bellinzona</div>
+        </div>
+        <div class="hero__art reveal reveal--slow">
+          <div class="hero__image hero__image--main"><img src="assets/images/lavoro-07.jpg" alt="Balayage realizzato da Tocco Magico Coiffure" fetchpriority="high" width="600" height="337"></div>
+          <div class="hero__image hero__image--detail"><img src="assets/images/lavoro-04.jpg" alt="Piega e styling" width="338" height="450"></div>
+          <button class="hero__motion-toggle" type="button" data-motion-toggle data-i18n-attr="aria-label:motion_pause" aria-label="Metti in pausa le animazioni decorative"><span class="motion-toggle__pause" aria-hidden="true">Ⅱ</span><span class="motion-toggle__play" aria-hidden="true">▶</span><span class="sr-only" data-i18n="motion_pause">Metti in pausa le animazioni decorative</span></button>
+          <div class="hero__object" aria-hidden="true">
+            <span class="hero__orbit hero__orbit--one"><i></i></span>
+            <span class="hero__orbit hero__orbit--two"><i></i></span>
+            <div class="hero__shears">
+              <span class="shears__blade shears__blade--one"></span><span class="shears__blade shears__blade--two"></span>
+              <span class="shears__loop shears__loop--one"></span><span class="shears__loop shears__loop--two"></span><span class="shears__pivot"></span>
             </div>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="scroll-indicator">
-      <span data-i18n="hero_cta">Scopri di più</span>
-      <div class="scroll-line"></div>
-    </div>
-  </section>
-
-  <!-- ABOUT -->
-  <section class="section" id="about">
-    <div class="container">
-      <div class="about-grid">
-        <div class="about-image reveal">
-          <img src="https://dynl.mktgcdn.com/p/FhHhtbMGb0-uVaI-qkRZek_qgnRWczvoHkglqqKq4IE/319x398" alt="Tocco Magico Coiffure salone" loading="lazy">
-        </div>
-        <div class="about-text">
-          <div class="section-label" data-i18n="about_label">Chi siamo</div>
-          <h2 class="section-title reveal" data-i18n="about_title">Dove l'arte incontra<br>la professionalità</h2>
-          <p class="section-sub reveal" data-i18n="about_desc">Sei alla ricerca di un salone di Coiffure a Bellinzona che unisca professionalità, stile e attenzione ai dettagli?</p>
-          <div class="rating reveal">
-            <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
-            <span class="rating-value" id="rating-value">4.9</span>
-            <span class="rating-count" id="rating-count">(11 recensioni)</span>
-            <a href="https://search.google.com/local/writereview?placeid=INSERISCI_IL_PLACE_ID" target="_blank" rel="noopener" style="margin-left:8px;font-size:0.75rem;color:var(--primary);opacity:0.7;" data-i18n="about_reviews">Scrivi una recensione</a>
-          </div>
-          <div class="status-badge" id="status-badge">
-            <span class="dot"></span> <span id="status-text" data-i18n="about_loading">Caricamento...</span>
-          </div>
-          <div class="about-features">
-            <div class="about-feature reveal">
-              <h4 data-i18n="feature1_title">Taglio su misura</h4>
-              <p data-i18n="feature1_desc">Ogni taglio è pensato per valorizzare la tua unicità e personalità.</p>
+            <div class="hero__comb"><span class="comb__spine"></span><span class="comb__teeth"></span><span class="comb__grip"></span></div>
+            <div class="hero__bottle-float">
+              <div class="hero__bottle">
+                <span class="bottle__cap"></span><span class="bottle__neck"></span>
+                <span class="bottle__body"><span class="bottle__shine"></span><span class="bottle__label"><b>tm</b><small>TOCCO MAGICO</small><i>hair elixir</i></span></span>
+              </div>
             </div>
-            <div class="about-feature reveal">
-              <h4 data-i18n="feature2_title">Colore creativo</h4>
-              <p data-i18n="feature2_desc">Dai naturali ai più audaci, il tuo colore ideale ti aspetta.</p>
-            </div>
-            <div class="about-feature reveal">
-              <h4 data-i18n="feature3_title">Matrimoni & eventi</h4>
-              <p data-i18n="feature3_desc">Acconciature e make-up per rendere il tuo giorno indimenticabile.</p>
-            </div>
+            <span class="hero__spark hero__spark--one">✦</span><span class="hero__spark hero__spark--two">✧</span>
           </div>
+          <div class="hero__seal" aria-hidden="true"><span>cura</span><b>·</b><span>stile</span><b>·</b><span>te</span></div>
+          <span class="hero__index" aria-hidden="true">01 <i>/</i> 03</span>
         </div>
       </div>
-    </div>
-  </section>
+      <div class="hero__bottom wrap"><span data-i18n="hero_scroll">Scorri per conoscere il salone</span><span class="hero__rule"></span><span>46°11'43.4"N · 9°01'18.5"E</span></div>
+    </section>
 
-  <!-- SERVICES -->
-  <section class="section services" id="services">
-    <div class="container">
-      <div class="services-header reveal">
-        <div class="section-label" data-i18n="services_label">I nostri servizi</div>
-        <h2 class="section-title" data-i18n="services_title">Il tuo stile, la nostra passione</h2>
-        <p class="section-sub" data-i18n="services_desc">Taglio, colore, trattamenti, extensions e styling — scopri tutti i nostri servizi e prezzi.</p>
+    <section class="intro section" id="salone">
+      <div class="wrap intro__grid">
+        <div class="intro__stamp reveal"><span class="intro__stamp-overline" data-i18n="about_label">Tocco Magico</span><span class="intro__stamp-mark" aria-hidden="true">✳</span><span class="intro__stamp-caption">BELLINZONA<br>DAL TUO LATO</span></div>
+        <div class="intro__copy reveal">
+          <p class="eyebrow"><span class="eyebrow__line"></span><span data-i18n="about_label">Il salone</span></p>
+          <h2 data-i18n="site_about_title">Un posto dove sentirti bene.</h2>
+          <p class="body-copy" data-i18n="about_desc">Un salone accogliente, una consulenza attenta e mani esperte: partiamo da quello che desideri per trovare insieme il look giusto per te.</p>
+          <a class="text-link" href="#contatti"><span data-i18n="contact_label">Vieni a trovarci</span><span aria-hidden="true">↗</span></a>
+        </div>
+        <figure class="intro__photo reveal"><img src="assets/images/lavoro-01.jpg" alt="Un look creato nel salone Tocco Magico" loading="lazy" width="470" height="450"><figcaption><span>01</span><span data-i18n="intro_caption">Bellezza, senza fretta</span></figcaption></figure>
       </div>
-      <div class="services-grid">
-        <div class="service-card reveal">
-          <h3 data-i18n="service1_title">Taglio & Styling</h3>
-          <p data-i18n="service1_desc">Piega, pettinata, raccolti, piastra e babyliss.</p>
-          <span class="price"><a href="listing/listino.html" data-i18n="view_price">Vedi listino →</a></span>
-        </div>
-        <div class="service-card reveal">
-          <h3 data-i18n="service2_title">Colore & Mèches</h3>
-          <p data-i18n="service2_desc">Colorazione classica, tonalizzante, mèches, balayage e ritocchi.</p>
-          <span class="price"><a href="listing/listino.html" data-i18n="view_price">Vedi listino →</a></span>
-        </div>
-        <div class="service-card reveal">
-          <h3 data-i18n="service3_title">Trattamenti</h3>
-          <p data-i18n="service3_desc">Decolorazioni, stiratura classica e keratina, permanente e prodotti Keune.</p>
-          <span class="price"><a href="listing/listino.html" data-i18n="view_price">Vedi listino →</a></span>
-        </div>
-        <div class="service-card reveal">
-          <h3 data-i18n="service4_title">Extensions & Parrucche</h3>
-          <p data-i18n="service4_desc">Ciocchette, fasce e parrucche per un look da sogno.</p>
-          <span class="price"><a href="listing/listino.html" data-i18n="view_price">Vedi listino →</a></span>
-          <span class="price"><a href="listing/listino.html" data-i18n="view_price">Vedi listino →</a></span>
-        </div>
-      </div>
-      <div style="text-align:center;margin-top:48px;" class="reveal">
-        <a href="listing/listino.html" class="btn btn-primary" data-i18n="view_full_price">Scopri il listino completo</a>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- GALLERY -->
-  <section class="section" id="gallery">
-    <div class="container">
-      <div class="services-header reveal">
-        <div class="section-label" data-i18n="gallery_label">Galleria</div>
-        <h2 class="section-title" data-i18n="gallery_title">I nostri lavori</h2>
-        <p class="section-sub" data-i18n="gallery_desc">Scopri alcuni dei nostri tagli, colori e acconciature.</p>
-      </div>
-    </div>
-    <div class="gallery-grid reveal">
-      <div class="gallery-item">
-        <img src="https://dynl.mktgcdn.com/p/FhHhtbMGb0-uVaI-qkRZek_qgnRWczvoHkglqqKq4IE/319x398" alt="Lavoro Tocco Magico" loading="lazy">
-        <div class="gallery-overlay"><span data-i18n="gallery_view">Vedi</span></div>
-      </div>
-      <div class="gallery-item">
-        <img src="https://dynl.mktgcdn.com/p/4TZwJCbxFZ0qA1I7cMRZ8Tw2Z-pxts2nR5E-XzLLUUE/319x398" alt="Lavoro Tocco Magico" loading="lazy">
-        <div class="gallery-overlay"><span data-i18n="gallery_view">Vedi</span></div>
-      </div>
-      <div class="gallery-item">
-        <img src="https://dynl.mktgcdn.com/p/w5ENc8GAFLVdrybR_fSNjZErNFAuyawOXEDO6qcEbIg/319x398" alt="Lavoro Tocco Magico" loading="lazy">
-        <div class="gallery-overlay"><span data-i18n="gallery_view">Vedi</span></div>
-      </div>
-      <div class="gallery-item">
-        <img src="https://dynl.mktgcdn.com/p/6UC7vVUQbmmdZF2CjWs6V4t_3s6GYu_rydhJOqB67To/319x398" alt="Lavoro Tocco Magico" loading="lazy">
-        <div class="gallery-overlay"><span data-i18n="gallery_view">Vedi</span></div>
-      </div>
-      <div class="gallery-item">
-        <img src="https://dynl.mktgcdn.com/p/4D4pxnuZqrVSds1Gk0_4CukVOzRra25wMnx5yalaW6A/319x398" alt="Lavoro Tocco Magico" loading="lazy">
-        <div class="gallery-overlay"><span data-i18n="gallery_view">Vedi</span></div>
-      </div>
-      <div class="gallery-item">
-        <img src="https://dynl.mktgcdn.com/p/5WipnbqepuqNqTnZLGFgwyig-pY-iYlsQey7joVyKLI/319x398" alt="Lavoro Tocco Magico" loading="lazy">
-        <div class="gallery-overlay"><span data-i18n="gallery_view">Vedi</span></div>
-      </div>
-      <div class="gallery-item">
-        <img src="https://dynl.mktgcdn.com/p/6BA_gLi19OKudLqDduOBujXtLmHcENSmFAAsigG9oLE/319x398" alt="Lavoro Tocco Magico" loading="lazy">
-        <div class="gallery-overlay"><span data-i18n="gallery_view">Vedi</span></div>
-      </div>
-      <div class="gallery-item">
-        <img src="https://dynl.mktgcdn.com/p/1bpkdj7XC5WW0QPNBIePoJnkQEjJDm9asFqRa3nDX-Y/319x398" alt="Lavoro Tocco Magico" loading="lazy">
-        <div class="gallery-overlay"><span data-i18n="gallery_view">Vedi</span></div>
-      </div>
-      <div class="gallery-item">
-        <img src="https://dynl.mktgcdn.com/p/FhHhtbMGb0-uVaI-qkRZek_qgnRWczvoHkglqqKq4IE/319x398" alt="Lavoro Tocco Magico" loading="lazy">
-        <div class="gallery-overlay"><span data-i18n="gallery_view">Vedi</span></div>
-      </div>
-    </div>
-    <div style="text-align:center;margin-top:40px;" class="reveal">
-      <a href="galleria.html" class="btn btn-primary" data-i18n="gallery_all">Scopri tutta la galleria →</a>
-    </div>
-  </section>
-
-  <!-- CONTACT -->
-  <section class="section contact" id="contact">
-    <div class="container">
-
-      <div class="contact-hero reveal">
-        <div class="section-label" data-i18n="contact_label">Contatti</div>
-        <h2 class="section-title contact-title" data-i18n="contact_hero_title">Prenota il tuo appuntamento</h2>
-        <p class="section-sub contact-sub" data-i18n="contact_hero_desc">Siamo qui per te. Scrivici, chiamaci o passa a trovarci — il tuo nuovo look ti aspetta.</p>
-      </div>
-
-      <div class="contact-cards reveal">
-        <div class="contact-card">
-          <div class="contact-card-icon">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-          </div>
-          <h4 data-i18n="contact_address">Indirizzo</h4>
-          <p>Via Camminata 6<br>6500 Bellinzona</p>
+    <section class="services section section--gold" id="servizi">
+      <div class="wrap">
+        <div class="section-head reveal"><p class="eyebrow"><span class="eyebrow__line"></span><span data-i18n="services_label">Cosa facciamo</span></p><h2 data-i18n="services_title">Un servizio<br><em>pensato per te.</em></h2><p class="section-head__aside" data-i18n="services_desc">Dalla cura quotidiana ai cambi di look: ti accompagniamo con una consulenza sincera e prodotti professionali.</p></div>
+        <div class="service-list">
+          <article class="service-row reveal"><span class="service-row__number">01</span><h3 data-i18n="service1_title">Taglio &amp; styling</h3><p data-i18n="service1_desc">Un taglio che rispetta la forma dei capelli e il tuo modo di portarli.</p><span class="service-row__mark" aria-hidden="true">↗</span></article>
+          <article class="service-row reveal"><span class="service-row__number">02</span><h3 data-i18n="service2_title">Colore &amp; mèches</h3><p data-i18n="service2_desc">Colore, mèches e balayage scelti insieme, con prodotti Keune.</p><span class="service-row__mark" aria-hidden="true">↗</span></article>
+          <article class="service-row reveal"><span class="service-row__number">03</span><h3 data-i18n="service3_title">Trattamenti</h3><p data-i18n="service3_desc">Cura e nutrimento per capelli luminosi e pieni di vita.</p><span class="service-row__mark" aria-hidden="true">↗</span></article>
+          <article class="service-row reveal"><span class="service-row__number">04</span><h3 data-i18n="service4_title">Extensions &amp; parrucche</h3><p data-i18n="service4_desc">Lunghezza, volume e soluzioni su misura, da valutare insieme.</p><span class="service-row__mark" aria-hidden="true">↗</span></article>
+          <article class="service-row reveal"><span class="service-row__number">05</span><h3 data-i18n="service5_title">Uomo &amp; bambino</h3><p data-i18n="service5_desc">Tagli e styling per grandi e piccoli, con la stessa cura.</p><span class="service-row__mark" aria-hidden="true">↗</span></article>
         </div>
-        <div class="contact-card">
-          <div class="contact-card-icon">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-          </div>
-          <h4 data-i18n="contact_phone">Telefono</h4>
-          <p><a href="tel:+41918251918">+41 91 825 19 18</a></p>
-          <p><a href="tel:+41918251904">+41 91 825 19 04</a></p>
+        <div class="services__footer reveal"><p data-i18n="price_teaser">Consulta il listino completo dei servizi e dei prezzi.</p><a class="button button--outline" href="prezzi.html"><span data-i18n="view_full_price">Vedi tutti i prezzi</span><span aria-hidden="true">↗</span></a></div>
+      </div>
+    </section>
+
+    <section class="work section" id="lavori">
+      <div class="wrap">
+        <div class="section-head section-head--split reveal"><div><p class="eyebrow"><span class="eyebrow__line"></span><span data-i18n="gallery_label">Dalle nostre mani</span></p><h2 data-i18n="site_gallery_title">Piccole storie di stile.</h2></div><p class="section-head__aside" data-i18n="gallery_desc">Uno sguardo ai colori, ai tagli e alle acconciature realizzati nel nostro salone.</p></div>
+        <div class="work-grid">
+          <a class="work-tile work-tile--large reveal" href="lavori.html"><img src="assets/images/lavoro-02.jpg" alt="Colore e styling" loading="lazy" width="360" height="450"><span class="work-tile__label"><span data-i18n="gallery_color">Colore</span><b>↗</b></span></a>
+          <a class="work-tile reveal" href="lavori.html"><img src="assets/images/lavoro-05.jpg" alt="Acconciatura raccolta" loading="lazy" width="319" height="450"><span class="work-tile__label"><span data-i18n="gallery_updo">Acconciatura</span><b>↗</b></span></a>
+          <a class="work-tile reveal" href="lavori.html"><img src="assets/images/lavoro-08.jpg" alt="Trattamento capelli" loading="lazy" width="266" height="450"><span class="work-tile__label"><span data-i18n="gallery_treatment">Trattamento</span><b>↗</b></span></a>
+          <a class="work-tile work-tile--wide reveal" href="lavori.html"><img src="assets/images/lavoro-06.jpg" alt="Extensions" loading="lazy" width="253" height="450"><span class="work-tile__label"><span data-i18n="gallery_extensions">Extensions</span><b>↗</b></span></a>
         </div>
-        <div class="contact-card">
-          <div class="contact-card-icon">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-          </div>
-          <h4>Email</h4>
-          <p><a href="mailto:tocco.magico@hotmail.com">tocco.magico@hotmail.com</a></p>
+        <div class="work__footer reveal"><a class="text-link" href="lavori.html"><span data-i18n="gallery_all">Guarda tutti i lavori</span><span aria-hidden="true">↗</span></a></div>
+      </div>
+    </section>
+
+    <section class="reviews section">
+      <div class="wrap reviews__grid reveal">
+        <div class="reviews__rating"><p class="eyebrow"><span class="eyebrow__line"></span><span data-i18n="reviews_eyebrow">La voce di chi ci sceglie</span></p><div class="reviews__score">4.9<span>/5</span></div><div class="stars" aria-label="5 stelle su 5">★★★★★</div><p class="reviews__count">11 <span data-i18n="unit_reviews">recensioni</span></p></div>
+        <div class="reviews__quote"><span class="quote-mark" aria-hidden="true">“</span><h2 data-i18n="reviews_title">La fiducia si costruisce<br><em>un appuntamento alla volta.</em></h2><p data-i18n="reviews_copy">Leggi le esperienze di chi è già passato in salone e, se ti va, racconta la tua.</p><a class="button button--dark" href="https://www.google.com/maps/search/?api=1&amp;query=Tocco%20Magico%20Coiffure%20Via%20Camminata%206%20Bellinzona" target="_blank" rel="noopener noreferrer"><span data-i18n="reviews_cta">Leggi le recensioni su Google</span><span aria-hidden="true">↗</span></a></div>
+        <span class="reviews__note" data-i18n="reviews_note">Valutazione e numero di recensioni ripresi dalla versione precedente del sito.</span>
+      </div>
+    </section>
+
+    <section class="contact section section--dark" id="contatti">
+      <div class="wrap contact__grid">
+        <div class="contact__intro reveal"><p class="eyebrow"><span class="eyebrow__line"></span><span data-i18n="contact_label">Contatti</span></p><h2 data-i18n="contact_hero_title">Ci vediamo<br><em>in salone.</em></h2><p data-i18n="contact_hero_desc">Siamo in Via Camminata, nel cuore di Bellinzona. Chiamaci per scegliere il momento giusto.</p><a class="button button--light" href="tel:+41918251918"><span class="button__copy"><span data-i18n="hero_call">Chiama il salone</span><span class="button__phone">+41 91 825 19 18</span></span><span aria-hidden="true">↗</span></a></div>
+        <div class="contact__details reveal">
+          <div class="contact-card"><span class="contact-card__label" data-i18n="contact_address">Dove siamo</span><p>Via Camminata 6<br>6500 Bellinzona</p><a class="text-link text-link--light" href="https://maps.google.com/?q=Via+Camminata+6,+6500+Bellinzona" target="_blank" rel="noopener noreferrer"><span data-i18n="map_cta">Indicazioni stradali</span><span aria-hidden="true">↗</span></a></div>
+          <div class="contact-card"><span class="contact-card__label" data-i18n="contact_phone">Telefono</span><p><a href="tel:+41918251918">+41 91 825 19 18</a><br><a href="tel:+41918251904">+41 91 825 19 04</a></p></div>
+          <div class="contact-card"><span class="contact-card__label" data-i18n="contact_hours">Orari</span><div class="hours-list"><div><span data-i18n="day_mon">Lunedì</span><span>08:30 – 18:00</span></div><div><span data-i18n="days_tue_fri">Mar–Ven</span><span>08:30 – 18:30</span></div><div><span data-i18n="day_sat">Sabato</span><span>08:30 – 16:00</span></div><div><span data-i18n="day_sun">Domenica</span><span data-i18n="closed">Chiuso</span></div></div><small data-i18n="thu_evening_time">Giovedì sera, su appuntamento · 18:30–20:30</small></div>
+          <div class="contact-card"><span class="contact-card__label">Email</span><p><a href="mailto:tocco.magico@hotmail.com">tocco.magico@hotmail.com</a></p><span class="contact-card__social"><a href="https://www.instagram.com/toccomagicocoiffure" target="_blank" rel="noopener noreferrer">Instagram ↗</a><a href="https://www.facebook.com/toccomagicocoiffure" target="_blank" rel="noopener noreferrer">Facebook ↗</a></span></div>
         </div>
       </div>
+    </section>
+  </main>
 
-      <div class="contact-bottom reveal">
-        <div class="contact-hours-card">
-          <div class="hours-header">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-            <h3 data-i18n="contact_hours">Orari di apertura</h3>
-          </div>
-          <div class="hours-grid">
-            <div class="hours-row" data-day="1"><span data-i18n="day_mon">Lunedì</span><span>08:30 – 18:00</span></div>
-            <div class="hours-row" data-day="2"><span data-i18n="day_tue">Martedì</span><span>08:30 – 18:30</span></div>
-            <div class="hours-row" data-day="3"><span data-i18n="day_wed">Mercoledì</span><span>08:30 – 18:30</span></div>
-            <div class="hours-row" data-day="4"><span data-i18n="day_thu">Giovedì</span><span>08:30 – 18:30</span></div>
-            <div class="hours-row" data-day="5"><span data-i18n="day_fri">Venerdì</span><span>08:30 – 18:30</span></div>
-            <div class="hours-row" data-day="6"><span data-i18n="day_sat">Sabato</span><span>08:30 – 16:00</span></div>
-            <div class="hours-row closed-row" data-day="0"><span data-i18n="day_sun">Domenica</span><span class="closed" data-i18n="closed">Chiuso</span></div>
-          </div>
-          <div class="hours-note">
-            <span class="hours-note-icon">✦</span>
-            <span data-i18n="thu_evening">Giovedì sera</span> · <span data-i18n="thu_evening_time">18:30 – 20:30 (solo su appuntamento)</span>
-          </div>
-        </div>
-
-        <div class="contact-why-card">
-          <div class="why-header">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            <h3 data-i18n="contact_why_title">Perché scegliere noi</h3>
-          </div>
-          <ul class="why-list">
-            <li>
-              <span class="why-check">✦</span>
-              <span data-i18n="contact_why1">Consulenza personalizzata</span>
-            </li>
-            <li>
-              <span class="why-check">✦</span>
-              <span data-i18n="contact_why2">Ambiente professionale e accogliente</span>
-            </li>
-            <li>
-              <span class="why-check">✦</span>
-              <span data-i18n="contact_why3">Prodotti di alta qualità</span>
-            </li>
-            <li>
-              <span class="why-check">✦</span>
-              <span data-i18n="contact_why4">Massima attenzione ai dettagli</span>
-            </li>
-          </ul>
-          <div class="social-row">
-            
-            <a href="https://www.facebook.com/toccomagicocoiffure" target="_blank" rel="noopener" class="social-pill social-pill-fb">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
-              Facebook
-            </a>
-            <a href="https://www.instagram.com/toccomagicocoiffure" target="_blank" rel="noopener" class="social-pill social-pill-ig">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1.5"/></svg>
-              Instagram
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <div class="contact-logo reveal">
-        <img src="IMG/logo-gold.png" alt="Tocco Magico Coiffure" width="205" height="305" loading="lazy">
-      </div>
-
-      <div class="faq-section reveal">
-        <h3 class="faq-title">Domande frequenti</h3>
-        <div class="faq-list">
-          <div class="faq-item">
-            <button class="faq-question" aria-expanded="false">
-              <span>È necessaria la prenotazione?</span>
-              <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
-            </button>
-            <div class="faq-answer">
-              <p>La prenotazione è consigliata per garantirti il posto preferito, soprattutto nei giorni di maggior affluenza. Puoi prenotare telefonando direttamente al salone o scrivendo via email.</p>
-            </div>
-          </div>
-          <div class="faq-item">
-            <button class="faq-question" aria-expanded="false">
-              <span>Quanto dura un appuntamento?</span>
-              <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
-            </button>
-            <div class="faq-answer">
-              <p>La durata varia in base al servizio: un taglio dura circa 30-45 minuti, una colorazione da 60 a 120 minuti, e un trattamento specifico può richiedere fino a 3 ore. Ti daremo sempre una stima precisa al momento della prenotazione.</p>
-            </div>
-          </div>
-          <div class="faq-item">
-            <button class="faq-question" aria-expanded="false">
-              <span>Quali metodi di pagamento accettate?</span>
-              <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
-            </button>
-            <div class="faq-answer">
-              <p>Accettiamo contanti, TWINT, carte Visa, Mastercard, Maestro, American Express e pagamenti contactless.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="notice-subtle reveal">
-        <p data-i18n="notice">In caso di mancata disdetta con almeno 24h di anticipo, verrà addebitato il 50% del costo del servizio. Reclami entro 48 ore.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- FOOTER -->
-  <footer class="footer">
-    <div class="container">
-      <p>Via Camminata 6, 6500 Bellinzona — +41 91 825 19 18 — +41 91 825 19 04</p>
-      <div class="social-links">
-        
-        <a href="https://www.facebook.com/toccomagicocoiffure" target="_blank" rel="noopener" aria-label="Facebook">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
-        </a>
-        <a href="https://www.instagram.com/toccomagicocoiffure" target="_blank" rel="noopener" aria-label="Instagram">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1.5"/></svg>
-        </a>
-      </div>
-      <div class="footer-links">
-        <a href="#hero" data-i18n="footer_home">Home</a>
-        <a href="#about" data-i18n="footer_about">Chi siamo</a>
-        <a href="#services" data-i18n="footer_services">Servizi</a>
-        <a href="listing/listino.html" data-i18n="footer_price">Listino</a>
-        <a href="#gallery" data-i18n="footer_gallery">Galleria</a>
-        <a href="#contact" data-i18n="footer_contact">Contatti</a>
-      </div>
-      <p style="margin-top:16px;font-size:0.75rem;color:var(--beige-dark);opacity:0.6;">&copy; 2026 Tocco Magico Coiffure — <span data-i18n="footer_rights">Tutti i diritti riservati</span></p>
-      <p style="margin-top:8px;font-size:0.7rem;color:var(--beige-dark);opacity:0.4;"><span data-i18n="footer_credit">Sito creato da</span> <a href="https://thelight.ch" target="_blank" rel="noopener" style="color:var(--primary);opacity:0.7;">TheLight</a></p>
-    </div>
-  </footer>
-
-  <!-- LIGHTBOX -->
-  <div class="lightbox" id="lightbox">
-    <button class="lightbox-close" aria-label="Chiudi">&times;</button>
-    <img src="" alt="Lightbox">
-  </div>
-
-  <script src="assets/js/lang.js"></script>
-  <script src="assets/js/script.js"></script>
-  <script src="assets/js/reviews.js"></script>
-  <script>
-    document.addEventListener('DOMContentLoaded', function() {
-      var today = new Date().getDay();
-      document.querySelectorAll('.hours-row[data-day]').forEach(function(row) {
-        if (row.getAttribute('data-day') == today) row.classList.add('today');
-      });
-      document.querySelectorAll('.faq-question').forEach(function(btn) {
-        btn.addEventListener('click', function() {
-          var item = this.closest('.faq-item');
-          var isOpen = item.classList.contains('open');
-          document.querySelectorAll('.faq-item.open').forEach(function(i) { i.classList.remove('open'); });
-          if (!isOpen) item.classList.add('open');
-        });
-      });
-    });
-  </script>
+  <footer class="footer"><div class="wrap footer__inner"><a class="footer__logo" href="index.html"><img src="assets/images/logo-gold.png" alt="Tocco Magico Coiffure" width="409" height="610" loading="lazy"></a><div class="footer__nav"><a href="lavori.html" data-i18n="nav_gallery">Lavori</a><a href="prezzi.html" data-i18n="footer_price">Prezzi</a><a href="#contatti" data-i18n="nav_contact">Contatti</a></div><small>© <span id="year">2026</span> Tocco Magico Coiffure</small><small class="footer__credit">Created by @TheLight</small></div></footer>
 </body>
 </html>
