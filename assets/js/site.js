@@ -134,7 +134,7 @@
     });
     nav.querySelectorAll('a').forEach(function (link) { link.addEventListener('click', close); });
     document.addEventListener('keydown', function (event) { if (event.key === 'Escape') close(); });
-    window.addEventListener('resize', function () { if (window.innerWidth > 760) close(); }, { passive: true });
+    window.addEventListener('resize', function () { if (window.innerWidth > 960) close(); }, { passive: true });
   }
 
   function setupMotion() {
@@ -187,8 +187,7 @@
     if (reduce || !finePointer) return;
 
     var art = document.querySelector('.hero__art');
-    var object = document.querySelector('.hero__object');
-    if (art && object) {
+    if (art) {
       art.addEventListener('pointermove', function (event) {
         if (event.pointerType === 'touch') return;
         var rect = art.getBoundingClientRect();
@@ -196,14 +195,10 @@
         var y = Math.max(0, Math.min(1, (event.clientY - rect.top) / rect.height));
         art.style.setProperty('--pointer-x', ((x - .5) * 14).toFixed(1) + 'px');
         art.style.setProperty('--pointer-y', ((y - .5) * 12).toFixed(1) + 'px');
-        object.style.setProperty('--bottle-x', ((.5 - y) * 12).toFixed(1) + 'deg');
-        object.style.setProperty('--bottle-y', (-18 + (x - .5) * 30).toFixed(1) + 'deg');
       });
       art.addEventListener('pointerleave', function () {
         art.style.setProperty('--pointer-x', '0px');
         art.style.setProperty('--pointer-y', '0px');
-        object.style.setProperty('--bottle-x', '2deg');
-        object.style.setProperty('--bottle-y', '-18deg');
       });
     }
 
@@ -272,29 +267,12 @@
     });
   }
 
-  function setupMotionToggle() {
-    var button = document.querySelector('[data-motion-toggle]');
-    var object = document.querySelector('.hero__object');
-    if (!button || !object) return;
-    var label = button.querySelector('.sr-only');
-    button.addEventListener('click', function () {
-      var paused = !object.classList.contains('is-paused');
-      object.classList.toggle('is-paused', paused);
-      button.classList.toggle('is-paused', paused);
-      var labelKey = paused ? 'motion_resume' : 'motion_pause';
-      if (label) label.setAttribute('data-i18n', labelKey);
-      button.setAttribute('data-i18n-attr', 'aria-label:' + labelKey);
-      applyTranslations();
-    });
-  }
-
   document.addEventListener('DOMContentLoaded', function () {
     var year = document.getElementById('year');
     if (year) year.textContent = String(new Date().getFullYear());
     setupNavigation();
     setupMotion();
     setupDepthMotion();
-    setupMotionToggle();
     setupGallery();
     var preferred = safeStorageRead('tm-language');
     if (locales.indexOf(preferred) === -1) preferred = (navigator.language || 'it').slice(0, 2).toLowerCase();
