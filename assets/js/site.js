@@ -45,12 +45,91 @@
       button.setAttribute('aria-pressed', active ? 'true' : 'false');
     });
     updateOpenStatus();
+    renderReviews();
+  }
+
+  var reviewsByLocale = {};
+
+  function isGoogleUrl(value) {
+    return typeof value === 'string' && /^https:\/\/(www\.|maps\.)?google\.[a-z.]+\//.test(value);
+  }
+
+  function starString(rating) {
+    var full = Math.round(Number(rating) || 0);
+    return '★★★★★'.slice(0, full) + '☆☆☆☆☆'.slice(0, 5 - full);
+  }
+
+  function loadReviews(locale) {
+    if (reviewsByLocale[locale] || !document.getElementById('review-list') || !window.fetch) return;
+    reviewsByLocale[locale] = 'loading';
+    fetch('/api/reviews?lang=' + locale, { credentials: 'same-origin' })
+      .then(function (response) {
+        if (!response.ok) throw new Error('Reviews unavailable');
+        return response.json();
+      })
+      .then(function (data) {
+        if (!data || typeof data.rating !== 'number') throw new Error('Reviews empty');
+        reviewsByLocale[locale] = data;
+        if (locale === currentLocale) renderReviews();
+      })
+      .catch(function () { reviewsByLocale[locale] = 'failed'; });
+  }
+
+  function renderReviews() {
+    var data = reviewsByLocale[currentLocale];
+    var list = document.getElementById('review-list');
+    if (!list || !data || typeof data !== 'object') return;
+    var score = document.getElementById('reviews-score');
+    var stars = document.getElementById('reviews-stars');
+    var count = document.getElementById('reviews-count');
+    var note = document.getElementById('reviews-note');
+    var link = document.getElementById('reviews-link');
+    var label = dictionary.reviews_stars_label || '{n} stelle su 5';
+    score.textContent = new Intl.NumberFormat(currentLocale, { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(data.rating);
+    stars.textContent = starString(data.rating);
+    stars.setAttribute('aria-label', label.replace('{n}', score.textContent));
+    count.textContent = String(data.count || 0);
+    if (note) note.textContent = dictionary.reviews_live_note || 'Dati aggiornati automaticamente da Google.';
+    if (link && isGoogleUrl(data.mapsUrl)) link.href = data.mapsUrl;
+
+    while (list.firstChild) list.removeChild(list.firstChild);
+    (data.reviews || []).slice(0, 3).forEach(function (review) {
+      var card = document.createElement('article');
+      card.className = 'review-card';
+      var cardStars = document.createElement('div');
+      cardStars.className = 'review-card__stars';
+      cardStars.textContent = starString(review.rating);
+      cardStars.setAttribute('aria-label', label.replace('{n}', String(review.rating)));
+      var text = document.createElement('p');
+      text.className = 'review-card__text';
+      text.textContent = review.text;
+      var footer = document.createElement('footer');
+      footer.className = 'review-card__meta';
+      var author = document.createElement(isGoogleUrl(review.authorUrl) ? 'a' : 'span');
+      author.className = 'review-card__author';
+      author.textContent = review.author;
+      if (author.tagName === 'A') {
+        author.href = review.authorUrl;
+        author.target = '_blank';
+        author.rel = 'noopener noreferrer';
+      }
+      var time = document.createElement('span');
+      time.textContent = (review.time ? review.time + ' · ' : '') + (dictionary.reviews_from_google || 'Recensione su Google');
+      footer.appendChild(author);
+      footer.appendChild(time);
+      card.appendChild(cardStars);
+      card.appendChild(text);
+      card.appendChild(footer);
+      list.appendChild(card);
+    });
+    list.hidden = !list.childNodes.length;
   }
 
   function selectLocale(locale) {
     if (locales.indexOf(locale) === -1) return;
     currentLocale = locale;
     safeStorageWrite('tm-language', locale);
+    loadReviews(locale);
     fetch('lang/' + locale + '.json', { credentials: 'same-origin' })
       .then(function (response) {
         if (!response.ok) throw new Error('Language file unavailable');

@@ -211,5 +211,8 @@
   "nav_label": "Navigazione principale",
   "price_category_nav": "Categorie del listino",
   "motion_pause": "Metti in pausa le animazioni decorative",
-  "motion_resume": "Riprendi le animazioni decorative"
+  "motion_resume": "Riprendi le animazioni decorative",
+  "reviews_live_note": "Dati aggiornati automaticamente da Google.",
+  "reviews_from_google": "Recensione su Google",
+  "reviews_stars_label": "{n} stelle su 5"
 }
